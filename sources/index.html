@@ -71,7 +71,7 @@
         // the band colour (b): golden yellow by default, or midnight green, sepia, midnight blue or black
         // (stored under this site's own key, so the choice never reaches the other sites at this address)
         var band = localStorage.getItem('mse.bandColour') || 'gold';
-        if (band === 'gold' || band === 'green' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+        if (band !== 'black' && band !== 'white') band = 'gold'; document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
         if (localStorage.getItem('mse.design') !== '1') document.documentElement.classList.add('design-2');
         // the Overview's shaded band is the default; h switches to dividing lines
@@ -2574,6 +2574,14 @@
       .sr-title { font-size: 38px; }
       .sr-intro { font-size: 20px; }
       .sr-bib { font-size: 17px; }
+    }
+  </style>
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
     }
   </style>
 </head>
